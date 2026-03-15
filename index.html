@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Weather App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="app__title">Weather Checker</h1>
+
+    <form class="search" id="searchForm">
+      <input
+        id="cityInput"
+        class="search__input"
+        type="text"
+        placeholder="Enter a city (e.g., London)"
+        autocomplete="off"
+        required
+      />
+      <button class="search__button" type="submit">Get Weather</button>
+    </form>
+
+    <section class="weather" id="weather" hidden>
+      <div class="weather__header">
+        <h2 id="cityName" class="weather__location"></h2>
+        <span id="country" class="weather__country"></span>
+      </div>
+      <div class="weather__main">
+        <img id="icon" class="weather__icon" alt="weather icon" />
+        <div class="weather__info">
+          <p class="weather__temp">
+            <span id="temp"></span>
+            <span class="weather__unit">°C</span>
+          </p>
+          <p id="description" class="weather__description"></p>
+        </div>
+      </div>
+      <div class="weather__details">
+        <div class="detail">
+          <span class="detail__label">Feels like</span>
+          <span id="feelsLike" class="detail__value"></span>
+        </div>
+        <div class="detail">
+          <span class="detail__label">Humidity</span>
+          <span id="humidity" class="detail__value"></span>
+        </div>
+        <div class="detail">
+          <span class="detail__label">Wind</span>
+          <span id="wind" class="detail__value"></span>
+        </div>
+      </div>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <footer class="footer">
+      <small>Powered by OpenWeatherMap</small>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
